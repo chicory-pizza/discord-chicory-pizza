@@ -61,6 +61,7 @@ function getServerHeaders(mode: string) {
 			"media-src 'none'",
 			"object-src 'none'",
 			"worker-src 'none'",
+			"require-trusted-types-for 'script'",
 		].join(';'),
 
 		'Connection-Allowlist':
