@@ -1,6 +1,6 @@
 # Developing discord.chicory.pizza
 
-First, install [Node.js v24+](https://nodejs.org).
+First, install [Node.js v26+](https://nodejs.org).
 
 Run the web app:
 

@@ -36,7 +36,7 @@
     "@eslint/js": "10.0.1",
     "@preact/preset-vite": "2.10.6",
     "@testing-library/preact": "3.2.6",
-    "@tsconfig/node24": "24.0.6",
+    "@tsconfig/node26": "26.0.2",
     "@types/node": "26.6.12",
     "@typescript/native": "npm:typescript@7.1.2",
     "@vitest/eslint-plugin": "1.6.29",
@@ -56,6 +56,6 @@
     "vitest": "5.1.2"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26.15.1"
   }
 }
