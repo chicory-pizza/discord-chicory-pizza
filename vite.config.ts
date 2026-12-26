@@ -25,8 +25,7 @@ function getServerHeaders(mode: string) {
 	return {
 		'X-Powered-By': 'Picnic',
 		'X-Content-Type-Options': 'nosniff',
-		'X-XSS-Protection': '0',
-		'X-Frame-Options': 'DENY',
+		'X-Frame-Options': 'deny',
 		// 'Strict-Transport-Security': 'max-age=31536000', // irrelevant during dev
 		'Cross-Origin-Embedder-Policy': 'require-corp',
 		'Cross-Origin-Opener-Policy': 'same-origin',
@@ -63,5 +62,8 @@ function getServerHeaders(mode: string) {
 			"object-src 'none'",
 			"worker-src 'none'",
 		].join(';'),
+
+		'Connection-Allowlist':
+			'(response-origin "https://discord.com/api/guilds/*" "https://discord.gg/*" "https://cdn.discordapp.com/widget-avatars/*"); redirects=allow',
 	};
 }
