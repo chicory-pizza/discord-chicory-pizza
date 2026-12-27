@@ -1,14 +1,22 @@
 /// <reference types="vitest/config" />
 
+import {randomBytes} from 'node:crypto';
+
 import preactVite from '@preact/preset-vite';
 import {defineConfig} from 'vite';
 
 // https://vitejs.dev/config/
 export default defineConfig(({mode}) => {
+	const cspNonce =
+		mode !== 'production' ? randomBytes(16).toString('hex') : undefined;
+
 	return {
+		html: {
+			cspNonce,
+		},
 		plugins: [preactVite()],
 		server: {
-			headers: getServerHeaders(mode),
+			headers: getServerHeaders({cspNonce}),
 		},
 		test: {
 			environment: 'happy-dom',
@@ -20,7 +28,7 @@ export default defineConfig(({mode}) => {
 	};
 });
 
-function getServerHeaders(mode: string) {
+function getServerHeaders({cspNonce}: {cspNonce: string | undefined}) {
 	// Keep this in sync with /public/_headers
 	return {
 		'X-Powered-By': 'Picnic',
@@ -36,22 +44,18 @@ function getServerHeaders(mode: string) {
 		'Content-Security-Policy': [
 			"default-src 'self'",
 
-			// unsafe-inline: For Vite dev server
 			[
 				'script-src',
 				"'self'",
-				mode !== 'production' ? "'unsafe-inline'" : '',
+				cspNonce != null ? `'nonce-${cspNonce}'` : '',
 			].join(' '),
-
-			// unsafe-inline: For Vite dev server
 			[
 				'style-src',
 				"'self'",
-				mode !== 'production' ? "'unsafe-inline'" : '',
+				cspNonce != null ? `'nonce-${cspNonce}'` : '',
 			].join(' '),
 
 			"img-src 'self' https://cdn.discordapp.com/widget-avatars/",
-
 			"connect-src 'self' https://discord.com/api/guilds/947898290735833128/widget.json",
 			"frame-src 'none'",
 
